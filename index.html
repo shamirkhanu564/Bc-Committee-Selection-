@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Money Pool Winner Selection</title>
+    <!-- Css Link -->
+    <link rel="stylesheet" href="style.css">
+    <!-- Jquery CDN -->
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <!-- Font CDN -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Murecho:wght@100..900&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <!-- Celebration Animation -->
+    <div class="confetti">
+        <div class="confetti-piece"></div>
+        <div class="confetti-piece"></div>
+        <div class="confetti-piece"></div>
+        <div class="confetti-piece"></div>
+        <div class="confetti-piece"></div>
+        <div class="confetti-piece"></div>
+        <div class="confetti-piece"></div>
+        <div class="confetti-piece"></div>
+        <div class="confetti-piece"></div>
+        <div class="confetti-piece"></div>
+        <div class="confetti-piece"></div>
+        <div class="confetti-piece"></div>
+        <div class="confetti-piece"></div>
+    </div>
+    <!-- This div contain the Money Pool Winner Selection -->
+    <div class="moneyPoolWinnerSelection">
+        <h1 class="blueTextColor">Money Pool Winner Selection</h1>
+        <div class="border-bottom"></div>
+        <h4>Each month, 10 friends contribute Rs 10,000 and one lucky member receives the <br> entire Rs 100,000 pool
+        </h4>
+    </div>
+    <!-- This div is contaning  Selection Div or Selectd Div-->
+    <div class="containSelectionSelectd">
+        <!-- Slection for Winner Div-->
+        <div id="seletion">
+            <div class="titileOrTotalAmount">
+                <!-- Title or Total Amount -->
+                <h2 class="titileOrTotalAmount">Current Month Pool</h2>
+                <div class="totalAmount">
+                    <h4>Rs 100,000</h4>
+                </div>
+            </div>
+            <!-- Members div -->
+            <div id="memberContaing"></div>
+            <button id="selectionButton">
+                <h5>Select Winner</h5>
+            </button>
+        </div>
+        <div id="selected">
+            <h2 class="winnerMember">Selected Winner</h2>
+            <div id="selectedWinners">
+
+            </div>
+        </div>
+    </div>
+    <div id="showingWinner">
+        <div class="showingCircle"></div>
+        <!-- <div class="showWhoIsWinner">
+            <h1>Shahmir</h1>
+            <h4>Wins 100,000</h4>
+        </div> -->
+    </div>
+
+
+
+    <!-- Script Starts Below -->
+    <script>
+        $(document).ready(function () {
+            $(".confetti").hide();
+            //Randomly Select
+            let randomMember = "";
+            // Button texts
+            const clickedText = "Searching...";
+            const reverseText = "Search Again";
+            const emptyArrayBtnText = "All members are selected"
+            // Id for all member div.
+            let id = 0;
+            // creating array for all members
+            let selectedMember = [];
+            let allMembers = [
+                {
+                    "name": "Shamir",
+                    "amount": "10,000"
+                },
+                {
+                    "name": "Asfand",
+                    "amount": "10,000"
+                },
+                {
+                    "name": "Qudrat",
+                    "amount": "10,000"
+                },
+                {
+                    "name": "Jamal",
+                    "amount": "10,000"
+                }
+            ];
+            // showing array element in the membercontaing div
+            allMembers.forEach((element, index) => {
+                $("#memberContaing").append(`<div id=${index} class="membersDiv">
+                    <h3>${element.name}</h3>
+                    <h5>Contributes ${element.amount}</h5>
+                </div>`);
+            });
+            $("#showingWinner").hide();
+            // Clicking Button function
+            $("#selectionButton").click(function () {
+                // Converting bg color of Members div
+                setTimeout(function () {
+                    $("#2").css("background-image", "linear-gradient(to right, #4bc2f0, #489bef)");
+                }, 100);
+                setTimeout(function () {
+                    $("#2").css("background-image", "linear-gradient(to right, #ffffff, #ffffff)");
+                }, 300);
+                setTimeout(function () {
+                    $("#0").css("background-image", "linear-gradient(to right, #4bc2f0, #489bef)");
+                }, 400);
+                setTimeout(function () {
+                    $("#0").css("background-image", "linear-gradient(to right, #ffffff, #ffffff)");
+                }, 600);
+                setTimeout(function () {
+                    $("#3").css("background-image", "linear-gradient(to right, #4bc2f0, #489bef)");
+                }, 700);
+                setTimeout(function () {
+                    $("#3").css("background-image", "linear-gradient(to right, #ffffff, #ffffff)");
+                }, 900);
+                setTimeout(function () {
+                    $("#1").css("background-image", "linear-gradient(to right, #4bc2f0, #489bef)");
+                }, 1000);
+                setTimeout(function () {
+                    $("#1").css("background-image", "linear-gradient(to right, #ffffff, #ffffff)");
+                }, 1200);
+                setTimeout(function () {
+                    $("#3").css("background-image", "linear-gradient(to right, #4bc2f0, #489bef)");
+                }, 1300);
+                setTimeout(function () {
+                    $("#3").css("background-image", "linear-gradient(to right, #ffffff, #ffffff)");
+                }, 1500);
+                setTimeout(function () {
+                    $("#2").css("background-image", "linear-gradient(to right, #4bc2f0, #489bef)");
+                }, 1600);
+                setTimeout(function () {
+                    $("#2").css("background-image", "linear-gradient(to right, #ffffff, #ffffff)");
+                }, 1800);
+                //Randomly selected the members
+                random = Math.floor(Math.random() * allMembers.length);
+                randomMember = allMembers[random].name;
+                console.log(randomMember);
+                //    pushing members in the array who are selected
+                let selectedMemberObj = {
+                    "name": randomMember,
+                    "amount": "100,000"
+                }
+                selectedMember.push(selectedMemberObj);
+                console.log(selectedMember);
+                // Deleting value in the array from the all member array.
+                let removeName = allMembers.findIndex(obj => obj.name === randomMember);
+                if (removeName !== -1) {
+                    allMembers.splice(removeName, 1);
+                    console.log(allMembers);
+                };
+                // Updating Button Text
+                if (allMembers.length === 0) {
+                    $("#selectionButton").text(clickedText).prop('disabled', true);
+                    setTimeout(function () {
+                        $("#selectionButton").html(`<h5>All members are selected</h5>`).show();
+                        $("#selectionButton").prop('disabled', true);
+                    }, 2000);
+                }
+                else {
+                    $("#selectionButton").text(clickedText).prop('disabled', true);
+                    setTimeout(function () {
+                        $("#selectionButton").text(reverseText).prop('disabled', false);
+                    }, 2000);
+                }
+                // Updating all members div which are selected exclude from div
+                setTimeout(function () {
+                    $("#memberContaing").empty();
+                    if (allMembers.length === 0) {
+                        $("#memberContaing").html(`<h2>All Members are Selected</h2>`);
+                        $("#memberContaing").addClass("emptyArray");
+                    } else {
+                        allMembers.forEach((element, index) => {
+                            $("#memberContaing").append(`
+                                    <div id=${index} class="membersDiv">
+                                        <h3>${element.name}</h3>
+                                        <h5>Contributes ${element.amount}</h5>
+                                    </div>
+                            `);
+                        });
+
+                    }
+                    // Updating Selected member div showing selected members
+                    if (selectedMember.length !== -1) {
+                        $("#selectedWinners").append(`<div class="winnerMember">
+                            <h3>${selectedMember[selectedMember.length - 1].name}</h3>
+                            <h5>Wins ${selectedMember[selectedMember.length - 1].amount}</h5>
+                        </div>`);
+                        // selectedMember.forEach(element => {
+                        //     selectedMember = [];
+                        //     $("#selectedWinners").append(`<div class="winnerMember">
+                        //     <h3>${element.name}</h3>
+                        //     <h5>${element.amount}</h5>
+                        // </div>`);
+                        // });
+                    }
+                    $("#showingWinner").empty();
+                    $("#showingWinner").append(`
+                    <div class="showingCircle"></div>
+                    <div class="showWhoIsWinner">
+                        <h1>${selectedMember[selectedMember.length - 1].name}</h1>
+                        <h4>Rs ${selectedMember[selectedMember.length - 1].amount}</h4>
+                        <p>Congratulations! You've been selected to receive this month's pool amount.</p>
+                        <p>Please contact the group administrator to claim your prize.</p>
+                    </div>`);
+                    $("#showingWinner").show();
+                    $(".confetti").show();
+                    setTimeout(function () {
+                        $(".confetti").hide();
+                    },3000);
+                }, 2000);
+            });
+        });
+    </script>
+
+
+    <!-- Js src -->
+    <script src="script.js"></script>
+</body>
+
+</html>
